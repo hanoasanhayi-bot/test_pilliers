@@ -1,0 +1,264 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Neo-minimalism with Psychological Clarity: This conflict management assessment requires a calm, trustworthy environment where users feel comfortable making honest choices. The design prioritizes clarity, breathing room, and gentle guidance through the 15-question journey.
+   - Bento-style card surfaces: Each question lives in its own contained card with subtle elevation, creating visual separation and focus. This modular approach helps users process one decision at a time without cognitive overload.
+   - Warm professionalism: The soft dark orange accent (terracotta/burnt sienna family) conveys warmth, human connection, and psychological safety—essential for a personality assessment tool. It's assertive without being aggressive, matching the nuanced nature of conflict styles.
+
+2. TYPOGRAPHY:
+   - Outfit (headings/labels): A geometric sans with friendly rounded terminals, providing modern professionalism while maintaining approachability. Perfect for question numbers, style names, and result headings. Its clean letterforms ensure excellent French diacritics rendering (é, è, à).
+   - Inter (body text): The gold standard for UI readability, especially for longer French text blocks. Its tall x-height and open apertures ensure questions remain legible across devices. Used for question text, descriptions, and explanatory content.
+   - Mono (optional): Reserved for percentage displays and numeric data in results, adding technical precision to score presentation.
+
+3. COLOR SYSTEM:
+   - Brand primary (Hue 25°, terracotta orange): A sophisticated burnt orange that balances energy with maturity. This hue sits between pure orange (40°) and red-orange (15°), evoking psychological warmth and human connection. Mapped to --primary for CTAs, --accent for interactive states, and --ring for focus indicators.
+   - Neutral foundation: Pure white background (L 0.99) with subtle warm gray borders (L 0.92) creates a clean canvas. The card system uses minimal shadows with slight warm tints to maintain cohesion with the orange accent.
+   - Semantic colors: Success (green, Hue 150°) for completion states, Warning (amber, Hue 50°) for validation messages, Destructive (coral-red, Hue 15°) for reset actions. All calibrated for psychological assessment context—non-alarming but clear.
+   - Dark mode: Deep charcoal background (L 0.12) with elevated cards (L 0.16), maintaining the warm orange accent at higher chroma for visibility. Foreground text at L 0.92 ensures WCAG AAA compliance.
+
+4. USAGE GUIDE:
+   - Layout: Centered container (max-width 720px) for focused reading. Questions stack vertically with generous spacing (2rem between cards). Progress bar fixed at top for persistent context.
+   - Card design: White cards with 1rem padding, 0.75rem border-radius, and subtle shadow (0 1px 3px rgba(0,0,0,0.08)). Hover state adds gentle lift (0 4px 12px rgba(0,0,0,0.12)).
+   - Interactive elements: A/B choice buttons use full-width layout with clear selected state (orange background, white text). Unselected state shows orange border with transparent fill.
+   - Results visualization: Horizontal percentage bars with orange fill, animated on reveal. Dominant style card uses larger orange background with white text for emphasis.
+   - Validation: Toast-style message at top-center with warning color, auto-dismiss after 3s.
+   - Accessibility: All interactive elements have 44px minimum touch target, focus rings use --ring color, semantic HTML for screen readers.
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Outfit, Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.99 0.002 90);
+  --foreground: oklch(0.18 0.01 30);
+  --card: oklch(0.99 0.002 90);
+  --card-foreground: oklch(0.18 0.01 30);
+  --popover: oklch(0.99 0.002 90);
+  --popover-foreground: oklch(0.18 0.01 30);
+  --primary: oklch(0.58 0.16 25);
+  --primary-foreground: oklch(0.99 0.002 90);
+  --secondary: oklch(0.94 0.01 30);
+  --secondary-foreground: oklch(0.22 0.01 30);
+  --muted: oklch(0.96 0.005 30);
+  --muted-foreground: oklch(0.48 0.01 30);
+  --accent: oklch(0.95 0.03 25);
+  --accent-foreground: oklch(0.58 0.16 25);
+  --destructive: oklch(0.58 0.20 15);
+  --destructive-foreground: oklch(0.99 0.002 90);
+  --border: oklch(0.92 0.005 30);
+  --input: oklch(0.92 0.005 30);
+  --ring: oklch(0.58 0.16 25);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.58 0.16 25);
+  --chart-2: oklch(0.62 0.18 150);
+  --chart-3: oklch(0.55 0.20 50);
+  --chart-4: oklch(0.60 0.15 280);
+  --chart-5: oklch(0.52 0.18 200);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.005 30);
+  --sidebar-foreground: oklch(0.22 0.01 30);
+  --sidebar-primary: oklch(0.58 0.16 25);
+  --sidebar-primary-foreground: oklch(0.99 0.002 90);
+  --sidebar-accent: oklch(0.95 0.03 25);
+  --sidebar-accent-foreground: oklch(0.58 0.16 25);
+  --sidebar-border: oklch(0.92 0.005 30);
+  --sidebar-ring: oklch(0.58 0.16 25);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 30);
+  --foreground: oklch(0.92 0.005 90);
+  --card: oklch(0.16 0.01 30);
+  --card-foreground: oklch(0.92 0.005 90);
+  --popover: oklch(0.14 0.01 30);
+  --popover-foreground: oklch(0.92 0.005 90);
+  --primary: oklch(0.65 0.18 25);
+  --primary-foreground: oklch(0.12 0.01 30);
+  --secondary: oklch(0.22 0.02 30);
+  --secondary-foreground: oklch(0.88 0.005 90);
+  --muted: oklch(0.20 0.01 30);
+  --muted-foreground: oklch(0.62 0.01 90);
+  --accent: oklch(0.24 0.04 25);
+  --accent-foreground: oklch(0.92 0.005 90);
+  --destructive: oklch(0.62 0.22 15);
+  --destructive-foreground: oklch(0.92 0.005 90);
+  --border: oklch(0.24 0.01 30);
+  --input: oklch(0.24 0.01 30);
+  --ring: oklch(0.65 0.18 25);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.18 25);
+  --chart-2: oklch(0.68 0.20 150);
+  --chart-3: oklch(0.62 0.22 50);
+  --chart-4: oklch(0.66 0.18 280);
+  --chart-5: oklch(0.58 0.20 200);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.14 0.01 30);
+  --sidebar-foreground: oklch(0.88 0.005 90);
+  --sidebar-primary: oklch(0.65 0.18 25);
+  --sidebar-primary-foreground: oklch(0.12 0.01 30);
+  --sidebar-accent: oklch(0.24 0.04 25);
+  --sidebar-accent-foreground: oklch(0.92 0.005 90);
+  --sidebar-border: oklch(0.24 0.01 30);
+  --sidebar-ring: oklch(0.65 0.18 25);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ── Extra Arabic CSS Variables ── */
+:root {
+  --font-ar: 'Tajawal', 'Arial', sans-serif;
+  --color-bg: #f8f9fb;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-primary: #6366f1;
+  --color-primary-light: #eef2ff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --transition: 0.2s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    direction: rtl;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    font-family: var(--font-ar) !important;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    background: var(--color-bg) !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-ar);
+  }
+
+  button {
+    font-family: var(--font-ar);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all var(--transition);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}

@@ -1,0 +1,104 @@
+/* QuestionCard.css */
+.question-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.4s ease both;
+  position: relative;
+}
+
+.question-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.question-card.answered {
+  border-color: var(--pillar-color, #6366f1);
+  background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--pillar-color, #6366f1) 4%, white));
+}
+
+.question-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.question-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+
+.answer-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.answer-btn {
+  flex: 1;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 2px solid #e5e7eb;
+  font-family: var(--font-ar);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.answer-btn:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.2);
+}
+
+.answer-btn.selected {
+  color: white !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.answer-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.answer-label {
+  font-size: 13px;
+}
+
+.answered-badge {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* small screens */
+@media (max-width: 480px) {
+  .answer-options { gap: 8px; }
+  .answer-btn { padding: 8px 10px; font-size: 13px; }
+}

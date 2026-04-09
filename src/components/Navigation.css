@@ -1,0 +1,94 @@
+/* Navigation.css */
+.nav-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.07);
+}
+
+.nav-indicator {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-ar);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.prev-btn {
+  background: #f1f5f9;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+
+.prev-btn:not(:disabled):hover {
+  background: #e2e8f0;
+  transform: translateX(2px);
+}
+
+.next-btn {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+}
+
+.next-btn:not(:disabled):hover {
+  background: #4f46e5;
+  transform: translateX(-3px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.45);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.4);
+}
+
+.submit-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(16,185,129,0.5);
+}
+
+.nav-arrow {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.prev-btn:hover .nav-arrow { transform: translateX(3px); }
+.next-btn:hover .nav-arrow { transform: translateX(-3px); }
+
+@media (max-width: 400px) {
+  .nav-btn { padding: 10px 14px; font-size: 13px; }
+  .nav-indicator { font-size: 12px; padding: 5px 10px; }
+}

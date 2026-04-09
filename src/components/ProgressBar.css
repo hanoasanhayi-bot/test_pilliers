@@ -1,0 +1,113 @@
+/* ProgressBar.css */
+.progress-container {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px 20px 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.progress-section-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-icon {
+  font-size: 18px;
+}
+
+.progress-section-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.progress-counters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.progress-divider {
+  opacity: 0.4;
+}
+
+.progress-step {
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-track.thin {
+  height: 4px;
+  margin-bottom: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.section-fill {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+.answer-fill {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 2px;
+}
+
+.pillar-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pillar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.pillar-dot.done {
+  background: #6366f1;
+  transform: scale(1.1);
+}
+
+.pillar-dot.active {
+  background: #6366f1;
+  width: 20px;
+  border-radius: 99px;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+}
